@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAPD CASE FILE: OPERATION FAST SAGA</title>
+    <!-- EMAILJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- INTRO CASE ASSIGNMENT SCREEN -->
+    <div class="intro-overlay" id="introScreen">
+        <div class="intro-card">
+            <div class="classified-stamp">CONFIDENTIAL</div>
+            <div class="intro-header">
+                <h2>LAPD UNDERCOVER DISPATCH</h2>
+                <p>INCOMING ASSIGNMENT: OPERATION FAST SAGA</p>
+            </div>
+            <div class="intro-body">
+                <p class="intro-desc">Do you accept the assignment to join the undercover team for a chronological 13-part Fast & Furious saga marathon?</p>
+                
+                <div class="field-group" style="margin-bottom: 12px;">
+                    <label>Agent Name</label>
+                    <input type="text" id="partnerName" placeholder="Enter Agent Codename / Name">
+                </div>
+                <div class="field-group">
+                    <label>Agent Email (For Dispatch Confirmation)</label>
+                    <input type="email" id="partnerEmail" placeholder="agent@domain.com">
+                </div>
+            </div>
+            <div class="intro-actions">
+                <button class="btn btn-decline" onclick="declineCase()">DECLINE CASE</button>
+                <button class="btn btn-accept" onclick="acceptCase()">ACCEPT CASE</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CASE FILE CONTAINER -->
+    <div class="folder" id="mainFolder" style="display: none;">
+        <div class="header">
+            <div class="header-title">
+                <h1>LAPD UNDERCOVER TASK FORCE</h1>
+                <p>DIVISION: STREET RACING & HEIST OPERATIONS</p>
+            </div>
+            <div class="badge-container">
+                <button class="audio-btn" id="audioToggle" onclick="toggleAudio()">🔊 AUDIO ON</button>
+                <div class="badge">BADGE #4829</div>
+            </div>
+        </div>
+
+        <div class="classified-stamp">TOP SECRET</div>
+
+        <div class="content">
+            <div class="section-title">CASE BRIEFING DETAILS</div>
+            <div class="briefing-grid">
+                <div class="field-group">
+                    <label>Active Agent</label>
+                    <input type="text" id="displayPartnerName" readonly>
+                </div>
+                <div class="field-group">
+                    <label>Lead Agent</label>
+                    <input type="text" value="Brian O'Conner (Undercover)" readonly>
+                </div>
+                <div class="field-group">
+                    <label>Operation Date & Time</label>
+                    <input type="datetime-local" id="opTime">
+                </div>
+                <div class="field-group">
+                    <label>Safehouse Location</label>
+                    <input type="text" value="Couch HQ / The Garage" id="opLocation">
+                </div>
+            </div>
+
+            <div class="section-title">
+                <span>CHRONOLOGICAL ROADMAP (AUTO-SAVING EVIDENCE MANIFEST)</span>
+                <span class="progress-stats" id="progressText">0 / 13 CLEARED</span>
+            </div>
+            
+            <div class="progress-wrapper">
+                <div class="progress-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+            </div>
+
+            <ul class="timeline-list">
+                <li class="timeline-item"><label><input type="checkbox" class="movie-check"><span class="num">01</span><span class="movie-title">The Fast and the Furious (2001)</span> <span class="tag">Feature</span></label></li>
+                <li class="timeline-item"><label><input type="checkbox" class="movie-check"><span class="num">02</span><span class="movie-title">Turbo-Charged Prelude (2003)</span> <span class="tag">Short Film</span></label></li>
+                <li class="timeline-item"><label><input type="checkbox" class="movie-check"><span class="num">03</span><span class="movie-title">2 Fast 2 Furious (2003)</span> <span class="tag">Feature</span></label></li>
+                <li class="timeline-item"><label><input type="checkbox" class="movie-check"><span class="num">04</span><span class="movie-title">Los Bandoleros (2009)</span> <span class="tag">Short Film</span></label></li>
+                <li class="timeline-item"><label><input type="checkbox" class="movie-check"><span class="num">05</span><span class="movie-title">Fast & Furious (2009)</span> <span class="tag">Feature</span></label></li>
+                <li class="timeline-item"><label><input type="checkbox" class="movie-check"><span class="num">06</span><span class="movie-title">Fast Five (2011)</span> <span class="tag">Feature</span></label></li>
+                <li class="timeline-item"><label><input type="checkbox" class="movie-check"><span class="num">07</span><span class="movie-title">Fast & Furious 6 (2013)</span> <span class="tag">Feature</span></label></li>
+                <li class="timeline-item"><label><input type="checkbox" class="movie-check"><span class="num">08</span><span class="movie-title">Tokyo Drift (2006)</span> <span class="tag">Timeline Placement</span></label></li>
+                <li class="timeline-item"><label><input type="checkbox" class="movie-check"><span class="num">09</span><span class="movie-title">Furious 7 (2015)</span> <span class="tag">Feature</span></label></li>
+                <li class="timeline-item"><label><input type="checkbox" class="movie-check"><span class="num">10</span><span class="movie-title">The Fate of the Furious (2017)</span> <span class="tag">Feature</span></label></li>
+                <li class="timeline-item"><label><input type="checkbox" class="movie-check"><span class="num">11</span><span class="movie-title">Hobbs & Shaw (2019)</span> <span class="tag">Spin-off</span></label></li>
+                <li class="timeline-item"><label><input type="checkbox" class="movie-check"><span class="num">12</span><span class="movie-title">F9: The Fast Saga (2021)</span> <span class="tag">Feature</span></label></li>
+                <li class="timeline-item"><label><input type="checkbox" class="movie-check"><span class="num">13</span><span class="movie-title">Fast X (2023)</span> <span class="tag">Feature</span></label></li>
+            </ul>
+
+            <div class="actions">
+                <button class="btn btn-decline" onclick="clearProgress()">WIPE MANIFEST</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
