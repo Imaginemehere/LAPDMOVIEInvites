@@ -1,8 +1,8 @@
 // EMAILJS CONFIGURATION
 const EMAILJS_PUBLIC_KEY = "yy39J6cv-mn7ECUVs";
 const EMAILJS_SERVICE_ID = "service_movie";
-const EMAILJS_ADMIN_TEMPLATE_ID = "template_itbshjb"; // Email sent to you
-const EMAILJS_REPLY_TEMPLATE_ID = "template_ve1q5qs"; // Confirmation sent to partner
+const EMAILJS_ADMIN_TEMPLATE_ID = "template_admin"; // Email sent to you
+const EMAILJS_REPLY_TEMPLATE_ID = "template_partner"; // Confirmation sent to partner
 
 (function() {
     if (typeof emailjs !== "undefined" && EMAILJS_PUBLIC_KEY !== "YOUR_PUBLIC_KEY") {
