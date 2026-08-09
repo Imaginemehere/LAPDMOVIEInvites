@@ -11,6 +11,6 @@ An interactive, undercover LAPD-themed web application designed to invite a part
    git clone [https://github.com/your-username/fast-saga-invite.git](https://github.com/your-username/fast-saga-invite.git)
    cd fast-saga-invite
 
-   ## 📜 License
+## 📜 License
 
 This project is open-source and available under the [MIT License](LICENSE).
